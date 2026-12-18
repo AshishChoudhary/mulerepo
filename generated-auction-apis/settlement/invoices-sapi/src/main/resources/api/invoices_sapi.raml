@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: invoices_sapi
+version: v1
+mediaType: application/json
+description: Generate auction invoices. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      invoice_id: integer
+      invoice_total: string | number
+      updated_at?: datetime
+/invoices:
+  get:
+    description: List invoices records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a invoices record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/invoices/{recordId}:
+  get:
+    description: Fetch a invoices record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a invoices record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a invoices record
+    responses:
+      204:
+        description: Deleted

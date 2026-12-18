@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: proxy_bids_sapi
+version: v1
+mediaType: application/json
+description: Configure automatic proxy bidding. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      proxy_id: integer
+      max_bid_amount: string | number
+      updated_at?: datetime
+/proxy-bids:
+  get:
+    description: List proxy-bids records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a proxy-bids record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/proxy-bids/{recordId}:
+  get:
+    description: Fetch a proxy-bids record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a proxy-bids record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a proxy-bids record
+    responses:
+      204:
+        description: Deleted

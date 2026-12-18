@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: refunds_sapi
+version: v1
+mediaType: application/json
+description: Track auction refunds. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      refund_id: integer
+      refund_amount: string | number
+      updated_at?: datetime
+/refunds:
+  get:
+    description: List refunds records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a refunds record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/refunds/{recordId}:
+  get:
+    description: Fetch a refunds record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a refunds record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a refunds record
+    responses:
+      204:
+        description: Deleted

@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: disputes_sapi
+version: v1
+mediaType: application/json
+description: Manage auction disputes. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      dispute_id: integer
+      dispute_status: string | number
+      updated_at?: datetime
+/disputes:
+  get:
+    description: List disputes records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a disputes record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/disputes/{recordId}:
+  get:
+    description: Fetch a disputes record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a disputes record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a disputes record
+    responses:
+      204:
+        description: Deleted

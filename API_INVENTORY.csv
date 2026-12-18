@@ -1,0 +1,101 @@
+domain,api_project,method,path,purpose,primary_key,business_field,related_domains,implementation
+auction-catalog,auction-events-sapi,GET,/api/auction-events,Manage scheduled auction events,auction_id,auction_status,auction-lots;reserve-prices,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-events-sapi,POST,/api/auction-events,Manage scheduled auction events,auction_id,auction_status,auction-lots;reserve-prices,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-events-sapi,GET,/api/auction-events/{recordId},Manage scheduled auction events,auction_id,auction_status,auction-lots;reserve-prices,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-events-sapi,PATCH,/api/auction-events/{recordId},Manage scheduled auction events,auction_id,auction_status,auction-lots;reserve-prices,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-events-sapi,DELETE,/api/auction-events/{recordId},Manage scheduled auction events,auction_id,auction_status,auction-lots;reserve-prices,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-lots-sapi,GET,/api/auction-lots,Manage lots grouped into auctions,lot_id,auction_id,product-categories;product-condition,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-lots-sapi,POST,/api/auction-lots,Manage lots grouped into auctions,lot_id,auction_id,product-categories;product-condition,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-lots-sapi,GET,/api/auction-lots/{recordId},Manage lots grouped into auctions,lot_id,auction_id,product-categories;product-condition,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-lots-sapi,PATCH,/api/auction-lots/{recordId},Manage lots grouped into auctions,lot_id,auction_id,product-categories;product-condition,synthetic Mule XML + RAML; DB schema required
+auction-catalog,auction-lots-sapi,DELETE,/api/auction-lots/{recordId},Manage lots grouped into auctions,lot_id,auction_id,product-categories;product-condition,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-categories-sapi,GET,/api/product-categories,Classify products for bidding,category_id,category_name,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-categories-sapi,POST,/api/product-categories,Classify products for bidding,category_id,category_name,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-categories-sapi,GET,/api/product-categories/{recordId},Classify products for bidding,category_id,category_name,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-categories-sapi,PATCH,/api/product-categories/{recordId},Classify products for bidding,category_id,category_name,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-categories-sapi,DELETE,/api/product-categories/{recordId},Classify products for bidding,category_id,category_name,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-condition-sapi,GET,/api/product-condition,Record condition assessments,condition_id,condition_grade,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-condition-sapi,POST,/api/product-condition,Record condition assessments,condition_id,condition_grade,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-condition-sapi,GET,/api/product-condition/{recordId},Record condition assessments,condition_id,condition_grade,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-condition-sapi,PATCH,/api/product-condition/{recordId},Record condition assessments,condition_id,condition_grade,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,product-condition-sapi,DELETE,/api/product-condition/{recordId},Record condition assessments,condition_id,condition_grade,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,reserve-prices-sapi,GET,/api/reserve-prices,Manage auction reserve prices,reserve_id,reserve_amount,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,reserve-prices-sapi,POST,/api/reserve-prices,Manage auction reserve prices,reserve_id,reserve_amount,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,reserve-prices-sapi,GET,/api/reserve-prices/{recordId},Manage auction reserve prices,reserve_id,reserve_amount,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,reserve-prices-sapi,PATCH,/api/reserve-prices/{recordId},Manage auction reserve prices,reserve_id,reserve_amount,,synthetic Mule XML + RAML; DB schema required
+auction-catalog,reserve-prices-sapi,DELETE,/api/reserve-prices/{recordId},Manage auction reserve prices,reserve_id,reserve_amount,,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-history-sapi,GET,/api/bid-history,Track individual bid history,bid_id,bid_amount,auction-events;bid-validation;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-history-sapi,POST,/api/bid-history,Track individual bid history,bid_id,bid_amount,auction-events;bid-validation;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-history-sapi,GET,/api/bid-history/{recordId},Track individual bid history,bid_id,bid_amount,auction-events;bid-validation;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-history-sapi,PATCH,/api/bid-history/{recordId},Track individual bid history,bid_id,bid_amount,auction-events;bid-validation;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-history-sapi,DELETE,/api/bid-history/{recordId},Track individual bid history,bid_id,bid_amount,auction-events;bid-validation;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+bid-management,proxy-bids-sapi,GET,/api/proxy-bids,Configure automatic proxy bidding,proxy_id,max_bid_amount,bid-history;bid-increments,synthetic Mule XML + RAML; DB schema required
+bid-management,proxy-bids-sapi,POST,/api/proxy-bids,Configure automatic proxy bidding,proxy_id,max_bid_amount,bid-history;bid-increments,synthetic Mule XML + RAML; DB schema required
+bid-management,proxy-bids-sapi,GET,/api/proxy-bids/{recordId},Configure automatic proxy bidding,proxy_id,max_bid_amount,bid-history;bid-increments,synthetic Mule XML + RAML; DB schema required
+bid-management,proxy-bids-sapi,PATCH,/api/proxy-bids/{recordId},Configure automatic proxy bidding,proxy_id,max_bid_amount,bid-history;bid-increments,synthetic Mule XML + RAML; DB schema required
+bid-management,proxy-bids-sapi,DELETE,/api/proxy-bids/{recordId},Configure automatic proxy bidding,proxy_id,max_bid_amount,bid-history;bid-increments,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-validation-sapi,GET,/api/bid-validation,Validate bids against auction rules,validation_id,validation_status,bidder-verification;reserve-prices,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-validation-sapi,POST,/api/bid-validation,Validate bids against auction rules,validation_id,validation_status,bidder-verification;reserve-prices,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-validation-sapi,GET,/api/bid-validation/{recordId},Validate bids against auction rules,validation_id,validation_status,bidder-verification;reserve-prices,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-validation-sapi,PATCH,/api/bid-validation/{recordId},Validate bids against auction rules,validation_id,validation_status,bidder-verification;reserve-prices,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-validation-sapi,DELETE,/api/bid-validation/{recordId},Validate bids against auction rules,validation_id,validation_status,bidder-verification;reserve-prices,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-retractions-sapi,GET,/api/bid-retractions,Manage bid withdrawal requests,retraction_id,retraction_reason,bid-history,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-retractions-sapi,POST,/api/bid-retractions,Manage bid withdrawal requests,retraction_id,retraction_reason,bid-history,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-retractions-sapi,GET,/api/bid-retractions/{recordId},Manage bid withdrawal requests,retraction_id,retraction_reason,bid-history,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-retractions-sapi,PATCH,/api/bid-retractions/{recordId},Manage bid withdrawal requests,retraction_id,retraction_reason,bid-history,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-retractions-sapi,DELETE,/api/bid-retractions/{recordId},Manage bid withdrawal requests,retraction_id,retraction_reason,bid-history,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-increments-sapi,GET,/api/bid-increments,Maintain minimum bid increments,increment_id,increment_amount,,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-increments-sapi,POST,/api/bid-increments,Maintain minimum bid increments,increment_id,increment_amount,,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-increments-sapi,GET,/api/bid-increments/{recordId},Maintain minimum bid increments,increment_id,increment_amount,,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-increments-sapi,PATCH,/api/bid-increments/{recordId},Maintain minimum bid increments,increment_id,increment_amount,,synthetic Mule XML + RAML; DB schema required
+bid-management,bid-increments-sapi,DELETE,/api/bid-increments/{recordId},Maintain minimum bid increments,increment_id,increment_amount,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-profiles-sapi,GET,/api/bidder-profiles,Manage registered bidder profiles,bidder_id,bidder_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-profiles-sapi,POST,/api/bidder-profiles,Manage registered bidder profiles,bidder_id,bidder_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-profiles-sapi,GET,/api/bidder-profiles/{recordId},Manage registered bidder profiles,bidder_id,bidder_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-profiles-sapi,PATCH,/api/bidder-profiles/{recordId},Manage registered bidder profiles,bidder_id,bidder_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-profiles-sapi,DELETE,/api/bidder-profiles/{recordId},Manage registered bidder profiles,bidder_id,bidder_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,seller-profiles-sapi,GET,/api/seller-profiles,Manage seller registration,seller_id,seller_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,seller-profiles-sapi,POST,/api/seller-profiles,Manage seller registration,seller_id,seller_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,seller-profiles-sapi,GET,/api/seller-profiles/{recordId},Manage seller registration,seller_id,seller_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,seller-profiles-sapi,PATCH,/api/seller-profiles/{recordId},Manage seller registration,seller_id,seller_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,seller-profiles-sapi,DELETE,/api/seller-profiles/{recordId},Manage seller registration,seller_id,seller_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,watchlists-sapi,GET,/api/watchlists,Track items watched by bidders,watchlist_id,product_id,auction-lots;notifications,synthetic Mule XML + RAML; DB schema required
+user-commerce,watchlists-sapi,POST,/api/watchlists,Track items watched by bidders,watchlist_id,product_id,auction-lots;notifications,synthetic Mule XML + RAML; DB schema required
+user-commerce,watchlists-sapi,GET,/api/watchlists/{recordId},Track items watched by bidders,watchlist_id,product_id,auction-lots;notifications,synthetic Mule XML + RAML; DB schema required
+user-commerce,watchlists-sapi,PATCH,/api/watchlists/{recordId},Track items watched by bidders,watchlist_id,product_id,auction-lots;notifications,synthetic Mule XML + RAML; DB schema required
+user-commerce,watchlists-sapi,DELETE,/api/watchlists/{recordId},Track items watched by bidders,watchlist_id,product_id,auction-lots;notifications,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-verification-sapi,GET,/api/bidder-verification,Verify bidder eligibility,verification_id,verification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-verification-sapi,POST,/api/bidder-verification,Verify bidder eligibility,verification_id,verification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-verification-sapi,GET,/api/bidder-verification/{recordId},Verify bidder eligibility,verification_id,verification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-verification-sapi,PATCH,/api/bidder-verification/{recordId},Verify bidder eligibility,verification_id,verification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,bidder-verification-sapi,DELETE,/api/bidder-verification/{recordId},Verify bidder eligibility,verification_id,verification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,notifications-sapi,GET,/api/notifications,Track auction alerts and notifications,notification_id,notification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,notifications-sapi,POST,/api/notifications,Track auction alerts and notifications,notification_id,notification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,notifications-sapi,GET,/api/notifications/{recordId},Track auction alerts and notifications,notification_id,notification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,notifications-sapi,PATCH,/api/notifications/{recordId},Track auction alerts and notifications,notification_id,notification_status,,synthetic Mule XML + RAML; DB schema required
+user-commerce,notifications-sapi,DELETE,/api/notifications/{recordId},Track auction alerts and notifications,notification_id,notification_status,,synthetic Mule XML + RAML; DB schema required
+settlement,payment-authorizations-sapi,GET,/api/payment-authorizations,Authorize auction payment holds,authorization_id,authorization_status,invoices;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,payment-authorizations-sapi,POST,/api/payment-authorizations,Authorize auction payment holds,authorization_id,authorization_status,invoices;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,payment-authorizations-sapi,GET,/api/payment-authorizations/{recordId},Authorize auction payment holds,authorization_id,authorization_status,invoices;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,payment-authorizations-sapi,PATCH,/api/payment-authorizations/{recordId},Authorize auction payment holds,authorization_id,authorization_status,invoices;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,payment-authorizations-sapi,DELETE,/api/payment-authorizations/{recordId},Authorize auction payment holds,authorization_id,authorization_status,invoices;bidder-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,invoices-sapi,GET,/api/invoices,Generate auction invoices,invoice_id,invoice_total,bid-history;payment-authorizations,synthetic Mule XML + RAML; DB schema required
+settlement,invoices-sapi,POST,/api/invoices,Generate auction invoices,invoice_id,invoice_total,bid-history;payment-authorizations,synthetic Mule XML + RAML; DB schema required
+settlement,invoices-sapi,GET,/api/invoices/{recordId},Generate auction invoices,invoice_id,invoice_total,bid-history;payment-authorizations,synthetic Mule XML + RAML; DB schema required
+settlement,invoices-sapi,PATCH,/api/invoices/{recordId},Generate auction invoices,invoice_id,invoice_total,bid-history;payment-authorizations,synthetic Mule XML + RAML; DB schema required
+settlement,invoices-sapi,DELETE,/api/invoices/{recordId},Generate auction invoices,invoice_id,invoice_total,bid-history;payment-authorizations,synthetic Mule XML + RAML; DB schema required
+settlement,refunds-sapi,GET,/api/refunds,Track auction refunds,refund_id,refund_amount,payment-authorizations;disputes,synthetic Mule XML + RAML; DB schema required
+settlement,refunds-sapi,POST,/api/refunds,Track auction refunds,refund_id,refund_amount,payment-authorizations;disputes,synthetic Mule XML + RAML; DB schema required
+settlement,refunds-sapi,GET,/api/refunds/{recordId},Track auction refunds,refund_id,refund_amount,payment-authorizations;disputes,synthetic Mule XML + RAML; DB schema required
+settlement,refunds-sapi,PATCH,/api/refunds/{recordId},Track auction refunds,refund_id,refund_amount,payment-authorizations;disputes,synthetic Mule XML + RAML; DB schema required
+settlement,refunds-sapi,DELETE,/api/refunds/{recordId},Track auction refunds,refund_id,refund_amount,payment-authorizations;disputes,synthetic Mule XML + RAML; DB schema required
+settlement,shipments-sapi,GET,/api/shipments,Coordinate post-auction shipment,shipment_id,shipment_status,invoices;seller-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,shipments-sapi,POST,/api/shipments,Coordinate post-auction shipment,shipment_id,shipment_status,invoices;seller-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,shipments-sapi,GET,/api/shipments/{recordId},Coordinate post-auction shipment,shipment_id,shipment_status,invoices;seller-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,shipments-sapi,PATCH,/api/shipments/{recordId},Coordinate post-auction shipment,shipment_id,shipment_status,invoices;seller-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,shipments-sapi,DELETE,/api/shipments/{recordId},Coordinate post-auction shipment,shipment_id,shipment_status,invoices;seller-profiles,synthetic Mule XML + RAML; DB schema required
+settlement,disputes-sapi,GET,/api/disputes,Manage auction disputes,dispute_id,dispute_status,shipments;refunds,synthetic Mule XML + RAML; DB schema required
+settlement,disputes-sapi,POST,/api/disputes,Manage auction disputes,dispute_id,dispute_status,shipments;refunds,synthetic Mule XML + RAML; DB schema required
+settlement,disputes-sapi,GET,/api/disputes/{recordId},Manage auction disputes,dispute_id,dispute_status,shipments;refunds,synthetic Mule XML + RAML; DB schema required
+settlement,disputes-sapi,PATCH,/api/disputes/{recordId},Manage auction disputes,dispute_id,dispute_status,shipments;refunds,synthetic Mule XML + RAML; DB schema required
+settlement,disputes-sapi,DELETE,/api/disputes/{recordId},Manage auction disputes,dispute_id,dispute_status,shipments;refunds,synthetic Mule XML + RAML; DB schema required

@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: bid_history_sapi
+version: v1
+mediaType: application/json
+description: Track individual bid history. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      bid_id: integer
+      bid_amount: string | number
+      updated_at?: datetime
+/bid-history:
+  get:
+    description: List bid-history records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a bid-history record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/bid-history/{recordId}:
+  get:
+    description: Fetch a bid-history record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a bid-history record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a bid-history record
+    responses:
+      204:
+        description: Deleted

@@ -1,0 +1,50 @@
+{
+  "auction-events": [
+    "auction-lots",
+    "reserve-prices"
+  ],
+  "auction-lots": [
+    "product-categories",
+    "product-condition"
+  ],
+  "bid-history": [
+    "auction-events",
+    "bid-validation",
+    "bidder-profiles"
+  ],
+  "proxy-bids": [
+    "bid-history",
+    "bid-increments"
+  ],
+  "bid-validation": [
+    "bidder-verification",
+    "reserve-prices"
+  ],
+  "bid-retractions": [
+    "bid-history"
+  ],
+  "watchlists": [
+    "auction-lots",
+    "notifications"
+  ],
+  "payment-authorizations": [
+    "invoices",
+    "bidder-profiles"
+  ],
+  "invoices": [
+    "bid-history",
+    "payment-authorizations"
+  ],
+  "refunds": [
+    "payment-authorizations",
+    "disputes"
+  ],
+  "shipments": [
+    "invoices",
+    "seller-profiles"
+  ],
+  "disputes": [
+    "shipments",
+    "refunds"
+  ]
+}

@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: reserve_prices_sapi
+version: v1
+mediaType: application/json
+description: Manage auction reserve prices. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      reserve_id: integer
+      reserve_amount: string | number
+      updated_at?: datetime
+/reserve-prices:
+  get:
+    description: List reserve-prices records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a reserve-prices record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/reserve-prices/{recordId}:
+  get:
+    description: Fetch a reserve-prices record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a reserve-prices record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a reserve-prices record
+    responses:
+      204:
+        description: Deleted

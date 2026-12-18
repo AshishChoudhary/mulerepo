@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: product_condition_sapi
+version: v1
+mediaType: application/json
+description: Record condition assessments. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      condition_id: integer
+      condition_grade: string | number
+      updated_at?: datetime
+/product-condition:
+  get:
+    description: List product-condition records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a product-condition record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/product-condition/{recordId}:
+  get:
+    description: Fetch a product-condition record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a product-condition record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a product-condition record
+    responses:
+      204:
+        description: Deleted

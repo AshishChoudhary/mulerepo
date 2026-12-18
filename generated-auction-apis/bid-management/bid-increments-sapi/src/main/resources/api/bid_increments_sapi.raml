@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: bid_increments_sapi
+version: v1
+mediaType: application/json
+description: Maintain minimum bid increments. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      increment_id: integer
+      increment_amount: string | number
+      updated_at?: datetime
+/bid-increments:
+  get:
+    description: List bid-increments records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a bid-increments record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/bid-increments/{recordId}:
+  get:
+    description: Fetch a bid-increments record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a bid-increments record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a bid-increments record
+    responses:
+      204:
+        description: Deleted

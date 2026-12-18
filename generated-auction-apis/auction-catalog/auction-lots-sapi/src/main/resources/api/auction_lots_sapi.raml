@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: auction_lots_sapi
+version: v1
+mediaType: application/json
+description: Manage lots grouped into auctions. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      lot_id: integer
+      auction_id: string | number
+      updated_at?: datetime
+/auction-lots:
+  get:
+    description: List auction-lots records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a auction-lots record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/auction-lots/{recordId}:
+  get:
+    description: Fetch a auction-lots record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a auction-lots record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a auction-lots record
+    responses:
+      204:
+        description: Deleted

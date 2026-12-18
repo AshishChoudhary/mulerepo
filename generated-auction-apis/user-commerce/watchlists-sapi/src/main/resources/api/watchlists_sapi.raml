@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: watchlists_sapi
+version: v1
+mediaType: application/json
+description: Track items watched by bidders. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      watchlist_id: integer
+      product_id: string | number
+      updated_at?: datetime
+/watchlists:
+  get:
+    description: List watchlists records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a watchlists record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/watchlists/{recordId}:
+  get:
+    description: Fetch a watchlists record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a watchlists record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a watchlists record
+    responses:
+      204:
+        description: Deleted

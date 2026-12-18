@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: payment_authorizations_sapi
+version: v1
+mediaType: application/json
+description: Authorize auction payment holds. Synthetic KM testing API.
+types:
+  Record:
+    type: object
+    properties:
+      authorization_id: integer
+      authorization_status: string | number
+      updated_at?: datetime
+/payment-authorizations:
+  get:
+    description: List payment-authorizations records
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record[]
+  post:
+    description: Create a payment-authorizations record
+    body:
+      application/json:
+        type: Record
+    responses:
+      201:
+        body:
+          application/json:
+            type: Record
+/payment-authorizations/{recordId}:
+  get:
+    description: Fetch a payment-authorizations record by ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  patch:
+    description: Update a payment-authorizations record
+    body:
+      application/json:
+        type: Record
+    responses:
+      200:
+        body:
+          application/json:
+            type: Record
+  delete:
+    description: Delete a payment-authorizations record
+    responses:
+      204:
+        description: Deleted
